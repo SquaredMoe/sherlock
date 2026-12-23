@@ -258,21 +258,6 @@ Usernames that exist are not detected.
   },
 ```
 
-## AngelList
-
-Usernames that exist are not detected. Forbidden Request 403 Error.
-
-```json
-  "AngelList": {
-    "errorType": "status_code",
-    "rank": 5767,
-    "url": "https://angel.co/u/{}",
-    "urlMain": "https://angel.co/",
-    "username_claimed": "blue",
-    "username_unclaimed": "noonewouldeverusethis7"
-  },
-```
-
 ## StreamMe
 
 On 2019-04-07, I get a Timed Out message from the website.  It has not
@@ -577,22 +562,6 @@ As of 2020-07-06, TamTam returns false positives when given a username which con
     "url": "https://tamtam.chat/{}",
     "urlMain": "https://tamtam.chat/",
     "username_claimed": "blue",
-    "username_unclaimed": "noonewouldeverusethis7"
-  },
-```
-
-## Zomato
-As of 2020-07-24, Zomato seems to be unstable. Majority of the time, Zomato takes a very long time to respond.
-```json
-  "Zomato": {
-    "errorType": "status_code",
-    "headers": {
-      "Accept-Language": "en-US,en;q=0.9"
-    },
-    "rank": 1920,
-    "url": "https://www.zomato.com/pl/{}/foodjourney",
-    "urlMain": "https://www.zomato.com/",
-    "username_claimed": "deepigoyal",
     "username_unclaimed": "noonewouldeverusethis7"
   },
 ```
@@ -1151,20 +1120,6 @@ then of course causes false positives in Sherlock's results.
   },
 ```
 
-## Gab
-
-As of 2022-05-01, Gab returns false positives because they now use CloudFlare
-```json
-  "Gab": {
-    "errorMsg": "The page you are looking for isn't here.",
-    "errorType": "message",
-    "url": "https://gab.com/{}",
-    "urlMain": "https://gab.com",
-    "username_claimed": "a",
-    "username_unclaimed": "noonewouldeverusethis"
-  },
-```
-
 ## FanCentro
 
 As of 2022-05-1, FanCentro returns false positives. Will later in new version of Sherlock.
@@ -1317,19 +1272,6 @@ As of 25-07-2022, OGUsers is now no longer functional
     "url": "https://ogusers.com/{}",
     "urlMain": "https://ogusers.com/",
     "username_claimed": "ogusers",
-    "username_unclaimed": "noonewouldeverusethis7"
-  }
-```
-
-## Otzovik
-As of 25-07-2022, Otzovik is now no longer functional
-
-```json
-  "Otzovik": {
-    "errorType": "status_code",
-    "url": "https://otzovik.com/profile/{}",
-    "urlMain": "https://otzovik.com/",
-    "username_claimed": "blue",
     "username_unclaimed": "noonewouldeverusethis7"
   }
 ```
@@ -1993,6 +1935,18 @@ __2026-11-10 :__ Every profile request is redirected to a bot-challenge page (/.
     "username_claimed": "admin"
   },
 ```
+## PyPi
+__2026-12-01 :__ PyPI now serves an anti-bot "Client Challenge" page (HTTP 200) for every /user/* URL, and the administer-user-include probe endpoint returns 404 for everything, so neither path can detect accounts.
+```json
+  "PyPi": {
+    "errorType": "status_code",
+    "url": "https://pypi.org/user/{}",
+    "urlProbe": "https://pypi.org/_includes/administer-user-include/{}",
+    "urlMain": "https://pypi.org",
+    "username_claimed": "Blue"
+  },
+```
+
 ## Trakt
 __2026-12-17 :__ All usernames are reported as claimed. Profile URLs now redirect
 (`www.trakt.tv` -> `trakt.tv` -> `app.trakt.tv/profile/{}`) to a client-side web app
@@ -2010,6 +1964,18 @@ without an API key.
   },
 ```
 
+## Polymart
+__2026-12-22 :__ polymart.org redirects every profile to voxel.shop, which is behind Cloudflare, so existing users are reported as not found.
+```json
+  "Polymart": {
+    "errorType": "response_url",
+    "errorUrl": "https://polymart.org/user/-1",
+    "url": "https://polymart.org/user/{}",
+    "urlMain": "https://polymart.org/",
+    "username_claimed": "craciu25yt"
+  }
+```
+
 ## opennet
 __2026-10-19 :__ JavaScript client-side cookie challenge prevents static inspection
 ```json
@@ -2023,6 +1989,17 @@ __2026-10-19 :__ JavaScript client-side cookie challenge prevents static inspect
   },
 ```
 
+## toster
+__2026-12-01 :__ toster.ru now redirects to qna.habr.com; the target is repointed there as "Habr Q&A" (user "adam" verified claimed, random usernames 404).
+```json
+  "toster": {
+    "errorType": "status_code",
+    "url": "https://www.toster.ru/user/{}/answers",
+    "urlMain": "https://www.toster.ru/",
+    "username_claimed": "adam"
+  },
+```
+
 ## svidbook
 __2026-10-19 :__ Unfilterable catch-all: redirects non-existent profiles to home page with HTTP 200 OK
 ```json
@@ -2031,6 +2008,17 @@ __2026-10-19 :__ Unfilterable catch-all: redirects non-existent profiles to home
     "url": "https://www.svidbook.ru/user/{}",
     "urlMain": "https://www.svidbook.ru/",
     "username_claimed": "green"
+  },
+```
+
+## moikrug
+__2026-12-01 :__ moikrug.ru is dead; every profile URL 301-redirects to career.habr.com (its successor), which Sherlock already covers as the "Career.habr" target.
+```json
+  "moikrug": {
+    "errorType": "status_code",
+    "url": "https://moikrug.ru/{}",
+    "urlMain": "https://moikrug.ru/",
+    "username_claimed": "blue"
   },
 ```
 
@@ -2046,6 +2034,17 @@ __2026-10-19 :__ Authentication wall: requires login to view any member profile,
   },
 ```
 
+## Coinvote
+__2026-12-01 :__ All profile URLs return HTTP 410 Gone while the home page stays up; user profiles no longer exist.
+```json
+  "Coinvote": {
+    "errorType": "status_code",
+    "url": "https://coinvote.cc/profile/{}",
+    "urlMain": "https://coinvote.cc/",
+    "username_claimed": "blue"
+  },
+```
+
 ## npm
 __2026-12-19 :__ Cloudflare bot protection returns HTTP 403 for every profile, existing or not
 ```json
@@ -2054,6 +2053,18 @@ __2026-12-19 :__ Cloudflare bot protection returns HTTP 403 for every profile, e
     "url": "https://www.npmjs.com/~{}",
     "urlMain": "https://www.npmjs.com/",
     "username_claimed": "kennethsweezy"
+  },
+```
+
+## IRC-Galleria
+__2026-12-01 :__ Profile pages return HTTP 429 with a JavaScript cookie check for every request, so profiles cannot be probed. The site itself is still online.
+```json
+  "IRC-Galleria": {
+    "errorType": "response_url",
+    "errorUrl": "https://irc-galleria.net/users/search?username={}",
+    "url": "https://irc-galleria.net/user/{}",
+    "urlMain": "https://irc-galleria.net/",
+    "username_claimed": "appas"
   },
 ```
 
@@ -2087,6 +2098,17 @@ __2026-12-01 :__ Profile URLs only work with numeric account IDs now (e.g. /prof
     "errorType": "status_code",
     "url": "https://www.sports.ru/profile/{}/",
     "urlMain": "https://www.sports.ru/",
+    "username_claimed": "blue"
+  },
+```
+
+## ColourLovers
+__2026-12-01 :__ The site serves a Cloudflare Managed Challenge page (HTTP 403) for every request, so profiles cannot be probed; reported false positives in #3126.
+```json
+  "ColourLovers": {
+    "errorType": "status_code",
+    "url": "https://www.colourlovers.com/lover/{}",
+    "urlMain": "https://www.colourlovers.com/",
     "username_claimed": "blue"
   },
 ```
